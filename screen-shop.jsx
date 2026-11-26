@@ -143,7 +143,7 @@ function KakaoButton({ onClick, label = "카카오로 로그인", style }) {
 function CartLink({ nav }) {
   const S = window.SIK_SHOP;
   const items = useCart();
-  if (!S || !S.on) return null;
+  if (!S || !S.on || !window.SIK_PAY_OPEN()) return null;
   const n = items.reduce((a, it) => a + it.qty, 0);
   // 헤더는 모든 화면에 있으니 자체 주문 스타일도 여기서 한 번 깐다 (상품 페이지 구매 영역도 이걸 쓴다)
   return (

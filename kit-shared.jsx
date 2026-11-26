@@ -154,7 +154,7 @@ function SikHeader({ nav, active }) {
           <ul className="sk-ser sk-cap-track">
             {links.map((l) => <li key={l.key}><a href={window.SIK_URL({ screen: "collection", category: l.key })} onClick={goto(l.key)}>{l.label}</a></li>)}
             <li><a href="/about/" onClick={goto("About")}>ABOUT</a></li>
-            {window.SIK_SHOP && window.SIK_SHOP.on && <li><a href="#" onClick={goto("lookup")}>주문 조회</a></li>}
+            {window.SIK_SHOP && window.SIK_SHOP.on && window.SIK_PAY_OPEN() && <li><a href="#" onClick={goto("lookup")}>주문 조회</a></li>}
           </ul>
         </div>
       )}
@@ -245,7 +245,7 @@ function SikFooter({ nav }) {
             <li><a href="/about/" onClick={goto("About")}>ABOUT</a></li>
             <li><a href={IG} target="_blank" rel="noreferrer">INSTAGRAM</a></li>
             <li><a href={window.SIK_SMARTSTORE} target="_blank" rel="noreferrer">NAVER STORE</a></li>
-            {window.SIK_SHOP && window.SIK_SHOP.on && <li><a href="#" onClick={goto("lookup")}>주문 조회</a></li>}
+            {window.SIK_SHOP && window.SIK_SHOP.on && window.SIK_PAY_OPEN() && <li><a href="#" onClick={goto("lookup")}>주문 조회</a></li>}
             <li><a href={window.SIK_KAKAO_CHAT} target="_blank" rel="noreferrer">카톡 문의</a></li>
           </ul>
         </div>

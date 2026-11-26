@@ -86,7 +86,7 @@ function ProductPage({ nav, openProduct, productId }) {
               </div>
             )}
 
-            {window.SIK_SHOP && window.SIK_SHOP.on ? (
+            {window.SIK_SHOP && window.SIK_SHOP.on && window.SIK_PAY_OPEN() ? (
               <window.PdpBuy product={product} colorIndex={sw} nav={nav} />
             ) : (
             <React.Fragment>

@@ -231,6 +231,19 @@
   // 제품별 링크는 각 product 의 buy 필드. 아직 스토어에 없는 제품은 이 스토어 홈으로 떨어진다.
   window.SIK_SMARTSTORE = "https://m.smartstore.naver.com/athleticstore";
 
+  // 자체 결제를 손님에게 여는가. PG(KG이니시스·KPN) 심사가 끝나 실결제 채널이 붙기 전까지는 false —
+  // 그동안 상품 페이지 구매 버튼은 네이버 스마트스토어로 보내고 CART·MY 는 숨긴다. (2026-11-26)
+  // 대표가 테스트하려면 주소 끝에 ?paytest=1 을 붙여 한 번 열면 그 브라우저에서만 자체 결제가 보인다 (?paytest=0 으로 해제).
+  window.SIK_PAY_LIVE = false;
+  window.SIK_PAY_OPEN = function () {
+    if (window.SIK_PAY_LIVE) return true;
+    try {
+      var m = /[?&]paytest=([01])/.exec(location.search);
+      if (m) localStorage.setItem("sik:paytest", m[1]);
+      return localStorage.getItem("sik:paytest") === "1";
+    } catch (e) { return false; }
+  };
+
   window.SIK_UTILITY = ["Find a Store", "Help", "Naver Store"];
 
   window.SIK_FOOTER = [
