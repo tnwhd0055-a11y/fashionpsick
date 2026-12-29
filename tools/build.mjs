@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(path.join(ROOT, 'tools', 'package.json'));
 const Babel = require('@babel/standalone');
-const r = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
+const r = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/\r\n/g, '\n'); // PC·GitHub 줄바꿈 차이로 버전 번호가 달라지지 않게
 const w = (p, s) => { fs.mkdirSync(path.dirname(path.join(ROOT, p)), { recursive: true }); fs.writeFileSync(path.join(ROOT, p), s); };
 
 // ── 1) JSX → app.js (브라우저 Babel 과 같은 설정: react + env) ──
@@ -66,7 +66,7 @@ w('app.js', app);
 
 // ── 2) React 운영용 ──
 for (const [from, to] of [['react/umd/react.production.min.js', 'vendor/react.production.min.js'], ['react-dom/umd/react-dom.production.min.js', 'vendor/react-dom.production.min.js']]) {
-  w(to, fs.readFileSync(path.join(ROOT, 'tools', 'node_modules', from), 'utf8'));
+  w(to, r(path.join('tools', 'node_modules', from)));
 }
 
 const VER = sha(app + ['data.js', 'shop.js', 'shop-config.js', '_ds_bundle.js', 'vendor/react.production.min.js', 'vendor/react-dom.production.min.js'].map(r).join('')).slice(0, 8);
