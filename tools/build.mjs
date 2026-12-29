@@ -214,8 +214,8 @@ w('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://
   pages.map((u) => `  <url><loc>${abs(u)}</loc></url>`).join('\n')}\n</urlset>\n`);
 w('robots.txt', `User-agent: *\nAllow: /\nContent-Signal: search=yes, ai-input=yes, ai-train=no\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
-// ── 5) 저장 기간 (Cloudflare _headers) — 이름이나 ?v= 가 바뀌는 파일만 오래 저장한다
-w('_headers', ['/assets/w/*', '/app.js', '/data.js', '/shop.js', '/shop-config.js', '/_ds_bundle.js', '/vendor/*']
-  .map((p) => `${p}\n  Cache-Control: public, max-age=${p === '/assets/w/*' ? '31536000, immutable' : '2592000'}`).join('\n') + '\n');
+// ── 5) 저장 기간 (Cloudflare _headers) — 사진 사본만 1시간, 그 뒤엔 저장본을 먼저 보여주고 뒤에서 새로 확인한다.
+//  배포가 퍼지는 1~2분 동안 '없음(404)'이나 옛 코드가 저장될 수 있어서 길게 잡거나 .js 에 걸면 안 된다.
+w('_headers', '/assets/w/*\n  Cache-Control: public, max-age=3600, stale-while-revalidate=2592000\n');
 
 console.log(`app.js ${(app.length / 1024).toFixed(0)}KB · 페이지 ${pages.length}개 + noindex ${NAV.length + P.length + 2 - pages.length}개 · v=${VER}`);
