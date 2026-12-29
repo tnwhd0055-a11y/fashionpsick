@@ -20,14 +20,14 @@ const INTRO_CSS = `
 .sik-intro-img {
   position: absolute;
   inset: 0;
-  background-image: url("assets/hero-desktop-alt.jpg");
+  background-image: var(--intro-desktop, url("/assets/hero-desktop-alt.jpg"));
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   animation: sik-intro-zoom 9s ease-out both;
 }
 @media (max-width: 700px) {
-  .sik-intro-img { background-image: url("assets/hero-mobile.jpg"); }
+  .sik-intro-img { background-image: var(--intro-mobile, url("/assets/hero-mobile.jpg")); }
 }
 @keyframes sik-intro-zoom {
   from { transform: scale(1.06); }
@@ -117,6 +117,7 @@ function IntroCurtain({ onDone }) {
   const lift = React.useCallback(() => {
     if (doneRef.current) return;
     doneRef.current = true;
+    if (window.SIK_PRE_INTRO_OFF) window.SIK_PRE_INTRO_OFF();
     // 커튼을 걷는 동안 뒤 페이지가 이미 내려가 있으면 안 된다.
     window.scrollTo(0, 0);
     setLifted(true);

@@ -49,11 +49,11 @@ function ProductPage({ nav, openProduct, productId }) {
             <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-sm)" }}>
               {gallery.map((src, i) => (
                 <button key={i} onClick={() => setThumb(i)} style={{ padding: 0, border: i === thumb ? "1px solid var(--ink)" : "1px solid var(--hairline)", background: "transparent", cursor: "pointer", aspectRatio: "1 / 1", overflow: "hidden" }}>
-                  <div style={{ width: "100%", height: "100%", backgroundImage: `url(${src})`, backgroundSize: "cover", backgroundPosition: "center" }} />
+                  <div style={{ width: "100%", height: "100%", backgroundImage: `url(${window.SIK_BG(src, 200)})`, backgroundSize: "cover", backgroundPosition: "center" }} />
                 </button>
               ))}
             </div>
-            <div style={{ aspectRatio: "1 / 1", backgroundColor: "var(--soft-cloud)", backgroundImage: `url(${gallery[thumb]})`, backgroundSize: "contain", backgroundRepeat: "no-repeat", backgroundPosition: "center" }} />
+            <img key={gallery[thumb]} {...window.SIK_PIC(gallery[thumb], "main")} alt={product.name} style={{ display: "block", width: "100%", height: "auto", aspectRatio: "1 / 1", objectFit: "contain", backgroundColor: "var(--soft-cloud)" }} />
           </div>
 
           {/* Info */}
@@ -149,7 +149,7 @@ function RealShots({ product }) {
       </div>
       {shots.map((src, i) => (
         <React.Fragment key={src}>
-          <img src={src} alt={`${product.name} 착용 사진 ${i + 1}`} loading="lazy" style={{ display: "block", width: "100%", height: "auto", background: "var(--soft-cloud)" }} />
+          <img loading="lazy" {...window.SIK_PIC(src, "full")} alt={`${product.name} 착용 사진 ${i + 1}`} style={{ display: "block", width: "100%", height: "auto", background: "var(--soft-cloud)" }} />
           {i < shots.length - 1 && <div style={{ height: "var(--space-md)" }} />}
         </React.Fragment>
       ))}
@@ -188,7 +188,7 @@ function GenericDetail({ product, gallery }) {
 
         {detailShots.map((src, i) => (
           <React.Fragment key={i}>
-            <img src={src} alt="" style={img} />
+            <img loading="lazy" {...window.SIK_PIC(src, "full")} alt="" style={img} />
             {i < detailShots.length - 1 && <div style={{ height: "var(--space-md)" }} />}
           </React.Fragment>
         ))}
@@ -236,7 +236,7 @@ function StoneDetail({ product }) {
         <div style={{ textAlign: "center", marginBottom: "var(--space-2xl)" }}>
           <span style={{ ...eyebrow, color: "var(--mute)" }}>Product Detail</span>
         </div>
-        <img src={A + "detail-logo.png"} alt="SIK" style={{ ...img, background: "#000" }} />
+        <img loading="lazy" {...window.SIK_PIC(A + "detail-logo.png", "full")} alt="SIK" style={{ ...img, background: "#000" }} />
         <div style={{ textAlign: "center", padding: "var(--space-3xl) 0 var(--space-2xl)" }}>
           <h2 style={{ fontFamily: "var(--font-sans)", fontSize: 22, fontWeight: 700, color: "var(--ink)", margin: "0 0 var(--space-lg)" }}>
             [SIK] 내추럴 스톤 비즈 목걸이 – 블랙브라운
@@ -246,7 +246,7 @@ function StoneDetail({ product }) {
             단독으로 착용해도 포인트가 되며, 다른 액세서리와<br />레이어드해 다양한 무드를 연출할 수 있습니다.
           </p>
         </div>
-        <img src={A + "detail-model.jpg"} alt="" style={img} />
+        <img loading="lazy" {...window.SIK_PIC(A + "detail-model.jpg", "full")} alt="" style={img} />
         <div style={{ textAlign: "center", padding: "var(--space-4xl) 0" }}>
           <div style={{ ...eyebrow, marginBottom: "var(--space-xl)" }}>Detail</div>
           <dl style={{ display: "inline-grid", gridTemplateColumns: "auto auto", gap: "10px 18px", textAlign: "left", margin: 0 }}>
@@ -259,9 +259,9 @@ function StoneDetail({ product }) {
             ))}
           </dl>
         </div>
-        <img src={A + "detail-flat.jpg"} alt="" style={img} />
+        <img loading="lazy" {...window.SIK_PIC(A + "detail-flat.jpg", "full")} alt="" style={img} />
         <div style={{ height: "var(--space-md)" }} />
-        <img src={A + "detail-clasp.jpg"} alt="" style={img} />
+        <img loading="lazy" {...window.SIK_PIC(A + "detail-clasp.jpg", "full")} alt="" style={img} />
         <div style={{ textAlign: "center", padding: "var(--space-4xl) 0" }}>
           <div style={{ ...eyebrow, marginBottom: "var(--space-xl)" }}>Notice</div>
           <p style={{ ...body, fontSize: 14, lineHeight: 2 }}>
@@ -272,9 +272,9 @@ function StoneDetail({ product }) {
           </p>
         </div>
         <RealShots product={product} />
-        <img src={A + "detail-macro.jpg"} alt="" style={img} />
+        <img loading="lazy" {...window.SIK_PIC(A + "detail-macro.jpg", "full")} alt="" style={img} />
         <div style={{ height: "var(--space-md)" }} />
-        <img src={A + "detail-v.jpg"} alt="" style={img} />
+        <img loading="lazy" {...window.SIK_PIC(A + "detail-v.jpg", "full")} alt="" style={img} />
       </div>
     </section>
   );

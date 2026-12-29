@@ -1,0 +1,14 @@
+/assets/w/*
+  Cache-Control: public, max-age=31536000, immutable
+/app.js
+  Cache-Control: public, max-age=2592000
+/data.js
+  Cache-Control: public, max-age=2592000
+/shop.js
+  Cache-Control: public, max-age=2592000
+/shop-config.js
+  Cache-Control: public, max-age=2592000
+/_ds_bundle.js
+  Cache-Control: public, max-age=2592000
+/vendor/*
+  Cache-Control: public, max-age=2592000

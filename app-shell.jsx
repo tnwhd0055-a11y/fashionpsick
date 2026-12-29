@@ -37,6 +37,14 @@
       try { return !sessionStorage.getItem(INTRO_SEEN); } catch (e) { return true; }
     });
 
+    // index.html 이 미리 깔아둔 인트로 사진을 치운다 — 진짜 인트로가 같은 사진으로 그려진 뒤에
+    React.useEffect(() => {
+      if (!window.SIK_PRE_INTRO_OFF) return;
+      if (!intro) return window.SIK_PRE_INTRO_OFF();
+      const t = setTimeout(window.SIK_PRE_INTRO_OFF, 300);
+      return () => clearTimeout(t);
+    }, []);
+
     // popstate 핸들러는 한 번만 등록하므로, 최신 화면은 ref 로 읽는다
     const viewRef = React.useRef(view);
     viewRef.current = view;

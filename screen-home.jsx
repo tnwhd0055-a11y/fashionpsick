@@ -101,13 +101,13 @@ function HomePage({ nav, openProduct }) {
       <section className="sk-hero">
         <figure className="sk-hero-a sk-rise">
           <a href={window.SIK_URL({ screen: "product", productId: heroA.id })} className="sk-shot" style={{ display: "block" }} onClick={open(heroA.id)}>
-            <img src={heroA.image} alt={heroA.name} />
+            <img {...window.SIK_PIC(heroA.image, "tile")} alt={heroA.name} />
           </a>
           <figcaption className="sk-cap sk-hair-sm">{heroA.subtitle || heroA.name}</figcaption>
         </figure>
         <figure className="sk-hero-b sk-rise sk-rise-2">
           <a href={window.SIK_URL({ screen: "product", productId: heroB.id })} className="sk-shot" style={{ display: "block" }} onClick={open(heroB.id)}>
-            <img src={heroB.image} alt={heroB.name} />
+            <img {...window.SIK_PIC(heroB.image, "tile")} alt={heroB.name} />
           </a>
           <figcaption className="sk-cap sk-hair-sm">{heroB.subtitle || heroB.name}</figcaption>
         </figure>
@@ -130,7 +130,7 @@ function HomePage({ nav, openProduct }) {
             {P.map((p) => (
               <a key={p.id} className={"sk-card" + (p.soldOut ? " is-sold" : "")} href={window.SIK_URL({ screen: "product", productId: p.id })} onClick={open(p.id)}>
                 <div className="sk-shot">
-                  <img src={p.image} alt={p.name} loading="lazy" />
+                  <img loading="lazy" {...window.SIK_PIC(p.image, "tile")} alt={p.name} />
                   {p.soldOut && <span className="sk-sold">일시 품절</span>}
                 </div>
                 <div className="sk-meta sk-hair-sm">

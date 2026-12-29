@@ -21,7 +21,10 @@ function CompactPrice({ price, compareAt, size = 13 }) {
 }
 window.SIK_CompactPrice = CompactPrice;
 
-function ProductTile({ p, onOpen }) {
+// 휴대폰엔 '마우스 올리기'가 없으니 두 번째 사진을 아예 받지 않는다
+const CAN_HOVER = !window.matchMedia || window.matchMedia("(hover: hover)").matches;
+
+function ProductTile({ p, onOpen, eager }) {
   const { SwatchDot } = window.SIKDesignSystem_7bbf7d;
   const [hover, setHover] = React.useState(false);
   const hoverImg = p.frontImage || p.image;
@@ -32,7 +35,7 @@ function ProductTile({ p, onOpen }) {
   });
   return (
     <a href={window.SIK_URL({ screen: "product", productId: p.id })} onClick={(e) => { e.preventDefault(); onOpen(p.id); }}
-       onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
+       onMouseEnter={() => CAN_HOVER && setHover(true)} onMouseLeave={() => setHover(false)}
        className={p.soldOut ? "is-sold" : undefined}
        style={{ display: "block", textDecoration: "none", color: "inherit" }}>
       {/* 카테고리 아이콘 — 사진 바로 위 컴팩트 (왼쪽) */}
@@ -40,8 +43,8 @@ function ProductTile({ p, onOpen }) {
         <img src={window.SIK_CAT_ICON(p.cat)} alt={p.cat} style={{ height: 20, width: "auto", opacity: 0.85 }} />
       </div>
       <div style={{ position: "relative", aspectRatio: "4 / 5", background: "var(--soft-cloud)", overflow: "hidden" }}>
-        <img src={p.image} alt={p.name} loading="lazy" style={imgStyle(!hover)} />
-        <img src={hoverImg} alt="" loading="lazy" style={imgStyle(hover)} />
+        <img loading={eager ? "eager" : "lazy"} {...window.SIK_PIC(p.image, "tile")} alt={p.name} style={imgStyle(!hover)} />
+        {CAN_HOVER && <img loading="lazy" {...window.SIK_PIC(hoverImg, "tile")} alt="" style={imgStyle(hover)} />}
         {p.soldOut && <span className="sk-sold">일시 품절</span>}
       </div>
       <div style={{ paddingTop: 10, display: "flex", flexDirection: "column", gap: 4, textAlign: "left" }}>
@@ -83,7 +86,7 @@ function CollectionPage({ nav, openProduct, category }) {
           </p>
         ) : (
           <div className="sik-plp" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))", gap: "var(--space-2xl) var(--space-lg)" }}>
-            {items.map((p) => <ProductTile key={p.id} p={p} onOpen={openProduct} />)}
+            {items.map((p, i) => <ProductTile key={p.id} p={p} eager={i < 4} onOpen={openProduct} />)}
           </div>
         )}
       </PageWrap>

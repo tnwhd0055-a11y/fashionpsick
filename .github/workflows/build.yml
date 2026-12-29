@@ -4,7 +4,7 @@ name: build
 on:
   push:
     branches: [main]
-    paths-ignore: ['app.js', 'index.html', 'products/**', 'shop/**', 'about/**', 'sitemap.xml', 'robots.txt', 'vendor/**']
+    paths-ignore: ['app.js', 'index.html', 'products/**', 'shop/**', 'about/**', 'sitemap.xml', 'robots.txt', 'vendor/**', '_headers', 'assets/w/**']
 permissions:
   contents: write
 jobs:
@@ -17,7 +17,7 @@ jobs:
       - run: npm ci --prefix tools
       - run: node tools/build.mjs
       - run: |
-          git add app.js index.html products shop about sitemap.xml robots.txt vendor
+          git add app.js index.html products shop about sitemap.xml robots.txt vendor _headers assets/w
           if git diff --cached --quiet; then echo "바뀐 결과물 없음"; exit 0; fi
           git -c user.name="sik-build" -c user.email="actions@users.noreply.github.com" commit -m "사이트 빌드 (자동)"
           git push

@@ -21,7 +21,272 @@
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="/assets/logo-sik-ink.png" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://sikseoul.com/products/stone-bead/","name":"EP.1 내추럴 스톤 비즈 목걸이"},{"@type":"ListItem","position":2,"url":"https://sikseoul.com/products/blackpoint-necklace/","name":"플라티즈마 블랙 비즈 목걸이"},{"@type":"ListItem","position":3,"url":"https://sikseoul.com/products/tiger-eye-necklace/","name":"타이거아이 비즈 목걸이"},{"@type":"ListItem","position":4,"url":"https://sikseoul.com/products/mesh-shirt/","name":"델토이드 메쉬 반팔 셔츠"},{"@type":"ListItem","position":5,"url":"https://sikseoul.com/products/semicrop-tee/","name":"세미크롭 반팔 티셔츠"},{"@type":"ListItem","position":6,"url":"https://sikseoul.com/products/semicrop-tee-2pack/","name":"세미크롭 반팔 티셔츠 [2-PACK]"},{"@type":"ListItem","position":7,"url":"https://sikseoul.com/products/western-belt/","name":"웨이스트 웨스턴 벨트"}]}</script>
-<link rel="stylesheet" href="styles.css" />
+<style>
+:root {
+--font-sans: "Pretendard Variable", "Pretendard", -apple-system,
+BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+--font-display: "Anton", "Pretendard Variable", "Helvetica Neue", Arial,
+sans-serif;
+--font-serif: "EB Garamond", Garamond, "Times New Roman", serif;
+--font-grot: "Archivo", "Helvetica Neue", Arial, sans-serif;
+}
+:root {
+--ink: #111111;
+--paper: #ffffff;
+--on-ink: #ffffff;
+--soft-cloud: #f5f5f5;
+--cloud-deep: #ededed;
+--hairline: #d8d8d8;
+--hairline-soft: #ececec;
+--charcoal: #2a2a2a;
+--ash: #555555;
+--mute: #707072;
+--stone: #9e9ea0;
+--ink-surface: #111111;
+--ink-elevated: #1c1c1c;
+--on-ink-mute: #a8a8a8;
+--bone: #f2efe9;
+--warm-mute: #8b857b;
+--warm-line: #e6e2da;
+--sale: #c8102e;
+--sale-deep: #8f0a20;
+--in-stock: #1b7a4b;
+--text-primary: var(--ink);
+--text-body: var(--charcoal);
+--text-secondary: var(--mute);
+--text-disabled: var(--stone);
+--text-inverse: var(--on-ink);
+--surface-page: var(--paper);
+--surface-studio: var(--soft-cloud);
+--surface-sunken: var(--cloud-deep);
+--surface-inverse: var(--ink-surface);
+--border-default: var(--hairline);
+--border-strong: var(--ink);
+--divider: var(--hairline);
+--action-primary: var(--ink);
+--action-primary-text: var(--on-ink);
+--action-secondary: var(--soft-cloud);
+--action-secondary-text: var(--ink);
+--focus-ring: var(--ink);
+}
+:root {
+--weight-regular: 400;
+--weight-medium: 500;
+--weight-semibold: 600;
+--weight-bold: 700;
+--weight-black: 800;
+--track-tight: -0.01em;
+--track-normal: 0;
+--track-wide: 0.08em;
+--track-wider: 0.22em;
+--display-campaign-size: 96px;
+--display-campaign-weight: var(--weight-black);
+--display-campaign-leading: 0.92;
+--display-campaign-track: -0.01em;
+--display-xl-size: 64px;
+--display-xl-leading: 0.96;
+--heading-xl-size: 32px;
+--heading-lg-size: 24px;
+--heading-md-size: 18px;
+--heading-leading: 1.2;
+--body-lg-size: 18px;
+--body-md-size: 16px;
+--body-sm-size: 14px;
+--body-leading: 1.6;
+--label-md-size: 14px;
+--label-sm-size: 12px;
+--label-leading: 1.4;
+--caption-size: 13px;
+--utility-size: 11px;
+}
+:root {
+--space-0: 0;
+--space-xxs: 2px;
+--space-xs: 4px;
+--space-sm: 8px;
+--space-md: 12px;
+--space-lg: 18px;
+--space-xl: 24px;
+--space-2xl: 32px;
+--space-3xl: 48px;
+--space-4xl: 72px;
+--space-5xl: 120px;
+--space-section: 48px;
+--container-max: 1440px;
+--gutter-page: 32px;
+--gutter-page-wide: 80px;
+--nav-height: 64px;
+--utility-bar-height: 36px;
+--filter-rail-width: 220px;
+--tap-min: 44px;
+--control-height: 48px;
+--control-height-sm: 40px;
+}
+:root {
+--radius-none: 0;
+--radius-sm: 2px;
+--radius-md: 4px;
+--radius-pill: 999px;
+--radius-full: 50%;
+--radius-button: var(--radius-none);
+--radius-card: var(--radius-none);
+--radius-image: var(--radius-none);
+--radius-input: var(--radius-sm);
+--radius-chip: var(--radius-none);
+--radius-swatch: var(--radius-full);
+}
+:root {
+--elevation-flat: none;
+--divider-hairline: 1px solid var(--hairline);
+--shadow-sticky-edge: inset 0 -1px 0 var(--hairline-soft);
+--focus-glove: 0 0 0 2px var(--ink), 0 0 0 6px var(--soft-cloud);
+--image-scrim-bottom: linear-gradient(
+180deg,
+rgba(17, 17, 17, 0) 40%,
+rgba(17, 17, 17, 0.55) 100%
+);
+--image-scrim-top: linear-gradient(
+180deg,
+rgba(17, 17, 17, 0.45) 0%,
+rgba(17, 17, 17, 0) 45%
+);
+}
+*,
+*::before,
+*::after {
+box-sizing: border-box;
+}
+body {
+margin: 0;
+font-family: var(--font-sans);
+font-size: var(--body-md-size);
+line-height: var(--body-leading);
+color: var(--text-body);
+background: var(--surface-page);
+-webkit-font-smoothing: antialiased;
+text-rendering: optimizeLegibility;
+}
+.sik-display {
+font-family: var(--font-display);
+font-weight: 400;
+font-size: var(--display-campaign-size);
+line-height: var(--display-campaign-leading);
+letter-spacing: 0;
+text-transform: uppercase;
+color: var(--text-primary);
+margin: 0;
+}
+.sik-display-xl {
+font-family: var(--font-display);
+font-weight: 400;
+font-size: var(--display-xl-size);
+line-height: var(--display-xl-leading);
+letter-spacing: 0;
+text-transform: uppercase;
+color: var(--text-primary);
+margin: 0;
+}
+.sik-heading-xl {
+font-family: var(--font-display);
+font-weight: 400;
+font-size: var(--heading-xl-size);
+line-height: var(--heading-leading);
+letter-spacing: 0;
+text-transform: uppercase;
+color: var(--text-primary);
+margin: 0;
+}
+.sik-heading-lg {
+font-family: var(--font-sans);
+font-weight: var(--weight-semibold);
+font-size: var(--heading-lg-size);
+line-height: var(--heading-leading);
+color: var(--text-primary);
+margin: 0;
+}
+.sik-heading-md {
+font-family: var(--font-sans);
+font-weight: var(--weight-semibold);
+font-size: var(--heading-md-size);
+line-height: 1.4;
+color: var(--text-primary);
+margin: 0;
+}
+.sik-body {
+font-size: var(--body-md-size);
+line-height: var(--body-leading);
+color: var(--text-body);
+}
+.sik-body-sm {
+font-size: var(--body-sm-size);
+line-height: var(--body-leading);
+color: var(--text-body);
+}
+.sik-label {
+font-weight: var(--weight-semibold);
+font-size: var(--label-md-size);
+line-height: var(--label-leading);
+color: var(--text-primary);
+}
+.sik-kicker {
+font-weight: var(--weight-semibold);
+font-size: var(--label-sm-size);
+letter-spacing: var(--track-wide);
+text-transform: uppercase;
+color: var(--text-secondary);
+}
+.sik-wordmark {
+font-family: var(--font-display);
+font-weight: 400;
+text-transform: uppercase;
+letter-spacing: var(--track-wide);
+color: var(--text-primary);
+}
+.sik-caption {
+font-size: var(--caption-size);
+color: var(--text-secondary);
+line-height: var(--label-leading);
+}
+.sik-link {
+color: var(--text-primary);
+text-decoration: underline;
+text-underline-offset: 3px;
+text-decoration-thickness: 1px;
+}
+.sik-link:hover {
+opacity: 0.65;
+}
+html, body { max-width: 100%; overflow-x: hidden; }
+img { max-width: 100%; }
+.sik-detail p,
+.sik-detail h2 { word-break: keep-all; }
+@media (max-width: 760px) {
+:root { --gutter-page: 18px; }
+.sik-2col    { grid-template-columns: 1fr !important; gap: var(--space-2xl) !important; }
+.sik-3col    { grid-template-columns: 1fr !important; gap: var(--space-xl) !important; }
+.sik-plp     { grid-template-columns: repeat(2, 1fr) !important; column-gap: 12px !important; row-gap: 30px !important; }
+.sik-gallery { grid-template-columns: 48px 1fr !important; }
+.sik-detail br { display: none; }
+.sik-detail p  { line-height: 1.9; }
+}
+@media (max-width: 560px) {
+:root { --gutter-page: 14px; }
+.sik-navbar > nav { grid-template-columns: auto 1fr auto !important; column-gap: 8px !important; }
+.sik-navbar > nav > img { height: 20px !important; }
+.sik-navbar > nav > div:nth-child(2) { gap: 10px !important; }
+.sik-navbar > nav > div:nth-child(2) a { font-size: 11px !important; letter-spacing: 0.02em !important; }
+.sik-navbar > nav > div:nth-child(3) { gap: 0 !important; }
+.sik-navbar > nav > div:nth-child(3) button { width: 28px !important; height: 28px !important; }
+.sik-navbar > nav > div:nth-child(3) svg { width: 18px; height: 18px; }
+.sik-navbar > div:first-child { gap: 12px !important; }
+.sik-navbar > div:first-child a { font-size: 10px !important; }
+.sik-ed-headline { font-size: clamp(30px, 9vw, 46px) !important; }
+.sik-ed-band { aspect-ratio: auto !important; min-height: 320px; }
+.sik-ed-band .sik-ed-signature { padding-top: 44px; }
+}
+</style>
+<!-- 글꼴은 첫 화면 사진·코드가 다 온 뒤(load)에 받는다. Pretendard 는 쓰는 글자 조각만 받는 판 -->
+<script>addEventListener("load",function(){["https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css","https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@300;400;500;700;800;900&family=EB+Garamond:wght@400;500&display=swap"].forEach(function(u){var l=document.createElement("link");l.rel="stylesheet";l.href=u;document.head.appendChild(l)})})</script>
 <style>
   html, body { margin: 0; background: var(--paper); }
   #root { min-height: 100vh; }
@@ -42,16 +307,17 @@
 </style>
 </head>
 <body>
-<div id="root"><div class="pre"><nav class="pre-nav" aria-label="메뉴"><a href="/"><img src="assets/logo-sik-ink.png" alt="SIK" width="66" height="22" /></a><a href="/shop/all/">ALL</a><a href="/shop/tops/">TOP</a><a href="/shop/bottoms/">BOTTOM</a><a href="/shop/accessories/">ACCESSORIES</a><a href="/shop/belt/">BELT</a><a href="/about/">ABOUT</a></nav><main><p><a href="/">홈</a></p><h1>전체 상품</h1><ul class="pre-grid"><li><a href="/products/stone-bead/"><img src="assets/necklace-model.jpg" alt="EP.1 내추럴 스톤 비즈 목걸이" width="1024" height="1024" loading="lazy" /><strong>EP.1 내추럴 스톤 비즈 목걸이</strong><br /><span class="pre-price">19,900원<s>29,900원</s></span></a></li><li><a href="/products/blackpoint-necklace/"><img src="assets/blackpoint-worn.jpg" alt="플라티즈마 블랙 비즈 목걸이" width="1500" height="1500" loading="lazy" /><strong>플라티즈마 블랙 비즈 목걸이</strong><br /><span class="pre-price">19,900원<s>29,900원</s></span></a></li><li><a href="/products/tiger-eye-necklace/"><img src="assets/tiger-worn.jpg" alt="타이거아이 비즈 목걸이" width="1500" height="1500" loading="lazy" /><strong>타이거아이 비즈 목걸이</strong><br /><span class="pre-price">21,900원<s>32,900원</s></span></a></li><li><a href="/products/mesh-shirt/"><img src="assets/mesh-model.jpg" alt="델토이드 메쉬 반팔 셔츠" width="1200" height="1500" loading="lazy" /><strong>델토이드 메쉬 반팔 셔츠</strong><br /><span class="pre-price">29,900원<s>49,000원</s></span></a></li><li><a href="/products/semicrop-tee/"><img src="assets/tee-black-model.jpg" alt="세미크롭 반팔 티셔츠" width="1200" height="1500" loading="lazy" /><strong>세미크롭 반팔 티셔츠</strong><br /><span class="pre-price">18,900원<s>29,900원</s></span> · 일시 품절</a></li><li><a href="/products/semicrop-tee-2pack/"><img src="assets/tee-2pack-collage.jpg" alt="세미크롭 반팔 티셔츠 [2-PACK]" width="1200" height="1500" loading="lazy" /><strong>세미크롭 반팔 티셔츠 [2-PACK]</strong><br /><span class="pre-price">29,900원<s>37,800원</s></span> · 일시 품절</a></li><li><a href="/products/western-belt/"><img src="assets/belt-2.jpg" alt="웨이스트 웨스턴 벨트" width="1500" height="1500" loading="lazy" /><strong>웨이스트 웨스턴 벨트</strong><br /><span class="pre-price">24,900원<s>34,900원</s></span></a></li></ul></main><footer class="pre-foot"><p>상호 피식푸드 · 대표 신수종 · 사업자등록번호 888-64-00737<br />(03625) 서울특별시 서대문구 세무서길 78, 302호 · 고객센터 010-3084-8082</p>
+<div id="root"><div class="pre"><nav class="pre-nav" aria-label="메뉴"><a href="/"><img src="assets/logo-sik-ink.png" alt="SIK" width="66" height="22" /></a><a href="/shop/all/">ALL</a><a href="/shop/tops/">TOP</a><a href="/shop/bottoms/">BOTTOM</a><a href="/shop/accessories/">ACCESSORIES</a><a href="/shop/belt/">BELT</a><a href="/about/">ABOUT</a></nav><main><p><a href="/">홈</a></p><h1>전체 상품</h1><ul class="pre-grid"><li><a href="/products/stone-bead/"><img sizes="(max-width:820px) 48vw, 400px" srcset="assets/w/necklace-model-3dfebd41.200.webp 200w, assets/w/necklace-model-3dfebd41.400.webp 400w, assets/w/necklace-model-3dfebd41.640.webp 640w, assets/w/necklace-model-3dfebd41.900.webp 900w, assets/w/necklace-model-3dfebd41.1024.webp 1024w" src="assets/necklace-model.jpg" alt="EP.1 내추럴 스톤 비즈 목걸이" width="1024" height="1024" fetchpriority="high" /><strong>EP.1 내추럴 스톤 비즈 목걸이</strong><br /><span class="pre-price">19,900원<s>29,900원</s></span></a></li><li><a href="/products/blackpoint-necklace/"><img sizes="(max-width:820px) 48vw, 400px" srcset="assets/w/blackpoint-worn-49b9ddb1.200.webp 200w, assets/w/blackpoint-worn-49b9ddb1.400.webp 400w, assets/w/blackpoint-worn-49b9ddb1.640.webp 640w, assets/w/blackpoint-worn-49b9ddb1.900.webp 900w, assets/w/blackpoint-worn-49b9ddb1.1300.webp 1300w" src="assets/blackpoint-worn.jpg" alt="플라티즈마 블랙 비즈 목걸이" width="1500" height="1500" fetchpriority="high" /><strong>플라티즈마 블랙 비즈 목걸이</strong><br /><span class="pre-price">19,900원<s>29,900원</s></span></a></li><li><a href="/products/tiger-eye-necklace/"><img sizes="(max-width:820px) 48vw, 400px" srcset="assets/w/tiger-worn-ea7de434.200.webp 200w, assets/w/tiger-worn-ea7de434.400.webp 400w, assets/w/tiger-worn-ea7de434.640.webp 640w, assets/w/tiger-worn-ea7de434.900.webp 900w, assets/w/tiger-worn-ea7de434.1300.webp 1300w" src="assets/tiger-worn.jpg" alt="타이거아이 비즈 목걸이" width="1500" height="1500" fetchpriority="high" /><strong>타이거아이 비즈 목걸이</strong><br /><span class="pre-price">21,900원<s>32,900원</s></span></a></li><li><a href="/products/mesh-shirt/"><img sizes="(max-width:820px) 48vw, 400px" srcset="assets/w/mesh-model-bcf8223f.200.webp 200w, assets/w/mesh-model-bcf8223f.400.webp 400w, assets/w/mesh-model-bcf8223f.640.webp 640w, assets/w/mesh-model-bcf8223f.900.webp 900w, assets/w/mesh-model-bcf8223f.1200.webp 1200w" src="assets/mesh-model.jpg" alt="델토이드 메쉬 반팔 셔츠" width="1200" height="1500" fetchpriority="high" /><strong>델토이드 메쉬 반팔 셔츠</strong><br /><span class="pre-price">29,900원<s>49,000원</s></span></a></li><li><a href="/products/semicrop-tee/"><img sizes="(max-width:820px) 48vw, 400px" srcset="assets/w/tee-black-model-8466861a.200.webp 200w, assets/w/tee-black-model-8466861a.400.webp 400w, assets/w/tee-black-model-8466861a.640.webp 640w, assets/w/tee-black-model-8466861a.900.webp 900w, assets/w/tee-black-model-8466861a.1200.webp 1200w" src="assets/tee-black-model.jpg" alt="세미크롭 반팔 티셔츠" width="1200" height="1500" loading="lazy" /><strong>세미크롭 반팔 티셔츠</strong><br /><span class="pre-price">18,900원<s>29,900원</s></span> · 일시 품절</a></li><li><a href="/products/semicrop-tee-2pack/"><img sizes="(max-width:820px) 48vw, 400px" srcset="assets/w/tee-2pack-collage-1b6e39fe.200.webp 200w, assets/w/tee-2pack-collage-1b6e39fe.400.webp 400w, assets/w/tee-2pack-collage-1b6e39fe.640.webp 640w, assets/w/tee-2pack-collage-1b6e39fe.900.webp 900w, assets/w/tee-2pack-collage-1b6e39fe.1200.webp 1200w" src="assets/tee-2pack-collage.jpg" alt="세미크롭 반팔 티셔츠 [2-PACK]" width="1200" height="1500" loading="lazy" /><strong>세미크롭 반팔 티셔츠 [2-PACK]</strong><br /><span class="pre-price">29,900원<s>37,800원</s></span> · 일시 품절</a></li><li><a href="/products/western-belt/"><img sizes="(max-width:820px) 48vw, 400px" srcset="assets/w/belt-2-b045bd1a.200.webp 200w, assets/w/belt-2-b045bd1a.400.webp 400w, assets/w/belt-2-b045bd1a.640.webp 640w, assets/w/belt-2-b045bd1a.900.webp 900w, assets/w/belt-2-b045bd1a.1300.webp 1300w" src="assets/belt-2.jpg" alt="웨이스트 웨스턴 벨트" width="1500" height="1500" loading="lazy" /><strong>웨이스트 웨스턴 벨트</strong><br /><span class="pre-price">24,900원<s>34,900원</s></span></a></li></ul></main><footer class="pre-foot"><p>상호 피식푸드 · 대표 신수종 · 사업자등록번호 888-64-00737<br />(03625) 서울특별시 서대문구 세무서길 78, 302호 · 고객센터 010-3084-8082</p>
 <p><a href="https://www.instagram.com/fashionpsick/">Instagram @fashionpsick</a> · <a href="https://pf.kakao.com/_xcxotWX/chat">카카오톡 문의</a> · <a href="/#terms">이용약관</a> · <a href="/#privacy">개인정보처리방침</a></p></footer></div></div>
 
+
 <!-- 빌드 결과물: tools/build.mjs 가 .jsx 를 미리 컴파일해 app.js 하나로 묶는다 (브라우저 Babel 안 씀) -->
-<script defer src="vendor/react.production.min.js"></script>
-<script defer src="vendor/react-dom.production.min.js"></script>
-<script defer src="_ds_bundle.js"></script>
-<script defer src="data.js"></script>
-<script defer src="shop-config.js"></script>
-<script defer src="shop.js"></script>
-<script defer src="app.js?v=77326363"></script>
+<script defer src="vendor/react.production.min.js?v=a02c3f15"></script>
+<script defer src="vendor/react-dom.production.min.js?v=a02c3f15"></script>
+<script defer src="_ds_bundle.js?v=a02c3f15"></script>
+<script defer src="data.js?v=a02c3f15"></script>
+<script defer src="shop-config.js?v=a02c3f15"></script>
+<script defer src="shop.js?v=a02c3f15"></script>
+<script defer src="app.js?v=a02c3f15"></script>
 </body>
 </html>

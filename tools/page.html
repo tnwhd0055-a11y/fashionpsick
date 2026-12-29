@@ -9,7 +9,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <base href="/" />
 {{HEAD}}
-<link rel="stylesheet" href="styles.css" />
+<style>
+{{CSS}}
+</style>
+<!-- 글꼴은 첫 화면 사진·코드가 다 온 뒤(load)에 받는다. Pretendard 는 쓰는 글자 조각만 받는 판 -->
+<script>addEventListener("load",function(){["https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css","https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@300;400;500;700;800;900&family=EB+Garamond:wght@400;500&display=swap"].forEach(function(u){var l=document.createElement("link");l.rel="stylesheet";l.href=u;document.head.appendChild(l)})})</script>
 <style>
   html, body { margin: 0; background: var(--paper); }
   #root { min-height: 100vh; }
@@ -31,14 +35,15 @@
 </head>
 <body>
 <div id="root">{{BODY}}</div>
+{{AFTER}}
 
 <!-- 빌드 결과물: tools/build.mjs 가 .jsx 를 미리 컴파일해 app.js 하나로 묶는다 (브라우저 Babel 안 씀) -->
-<script defer src="vendor/react.production.min.js"></script>
-<script defer src="vendor/react-dom.production.min.js"></script>
-<script defer src="_ds_bundle.js"></script>
-<script defer src="data.js"></script>
-<script defer src="shop-config.js"></script>
-<script defer src="shop.js"></script>
+<script defer src="vendor/react.production.min.js?v={{VER}}"></script>
+<script defer src="vendor/react-dom.production.min.js?v={{VER}}"></script>
+<script defer src="_ds_bundle.js?v={{VER}}"></script>
+<script defer src="data.js?v={{VER}}"></script>
+<script defer src="shop-config.js?v={{VER}}"></script>
+<script defer src="shop.js?v={{VER}}"></script>
 <script defer src="app.js?v={{VER}}"></script>
 </body>
 </html>
